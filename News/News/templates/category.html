@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+<div class="news-grid">
+    {% for n in news_list %}
+    <div class="news-card">
+        <img src="{{ n.image.url }}" alt="{{ n.title }}">
+        <h3>{{ n.title }}</h3>
+        <a href="{% url 'news_detail' slug=n.slug %}">Читать далее</a>
+    </div>
+    {% empty %}
+    <p>Пока нет новостей в этой категории.</p>
+    {% endfor %}
+</div>
+{% endblock %}

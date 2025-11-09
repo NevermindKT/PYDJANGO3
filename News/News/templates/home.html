@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Категории новостей{% endblock %}
+
+{% block content %}
+<h1>Категории новостей</h1>
+<ul>
+    {% for cat in categories %}
+        <li><a href="{% url 'category_view' slug=cat.slug %}">{{ cat.name }}</a></li>
+    {% empty %}
+        <li>Категорий пока нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}
